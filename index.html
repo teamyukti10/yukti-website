@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Business Automation & Custom Digital Solutions — YUKTI</title>
+    <meta name="description" content="Practical business automation, custom software and digital systems for coaching institutes, retail stores, restaurants and growing businesses.">
+    <meta property="og:title" content="We Make Business Flow — Automation & Digital Systems">
+    <meta property="og:description" content="We design and build intelligent automation systems that simplify operations, connect workflows and eliminate repetitive work, giving businesses more room to grow.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="Yukti.png" >
+
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Separated Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="selection:bg-ink selection:text-paper">
+
+    <!-- Subtle Editorial Paper Texture -->
+    <div class="paper-noise" aria-hidden="true"></div>
+
+    <!-- Custom Magnetic Cursor -->
+    <div id="custom-cursor" aria-hidden="true">
+        <div id="cursor-dot"></div>
+        <div id="cursor-pill">INSPECT</div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. ULTRA-THIN SWISS ARCHITECTURAL TOP NAVIGATION BAR                  -->
+    <!-- ===================================================================== -->
+    <header id="top-nav" class="fixed top-0 left-0 right-0 z-50 h-14 bg-paper/90 backdrop-blur-md border-b border-hairline transition-colors duration-500 safe-top">
+        <div class="max-w-[1600px] mx-auto h-full px-4 sm:px-6 md:px-12 flex items-center justify-between lg:grid lg:grid-cols-3">
+
+            <!-- Left: Discreet Studio Indicator -->
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="#" class="font-mono font-medium text-[11px] sm:text-xs tracking-[0.16em] uppercase text-ink flex items-center gap-2.5 group py-2" data-cursor="TOP">
+                    <span class="w-1.5 h-1.5 bg-ink inline-block transition-transform duration-500 group-hover:rotate-45 shrink-0"></span>
+                    <span>YUKTI</span>
+                </a>
+            </div>
+
+            <!-- Center: Technical Status Micro-Indicator -->
+            <div class="hidden lg:flex items-center justify-center">
+                <div class="font-mono text-[11px] tracking-[0.14em] text-muted flex items-center gap-2.5">
+                    <span class="relative flex h-1.5 w-1.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-600 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-600"></span>
+                    </span>
+                    <span>[SYSTEM STATUS: OPERATIONAL]</span>
+                </div>
+            </div>
+
+            <!-- Right: Crisp Editorial Navigation Links -->
+            <nav class="flex items-center justify-end gap-3 sm:gap-6 md:gap-8 font-sans text-[11px] sm:text-xs font-medium tracking-[0.05em] sm:tracking-[0.06em] uppercase text-ink">
+                <a href="#services" class="swiss-link py-2">Services</a>
+                <a href="#industries" class="swiss-link py-2">Industries</a>
+                <a href="#process" class="swiss-link py-2 hidden sm:inline-block">Process</a>
+                <a href="#contact" class="swiss-link py-2">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===================================================================== -->
+        <!-- 2. HERO SECTION (100svh Light Editorial + Interactive 3D Chrome Torus) -->
+        <!-- ===================================================================== -->
+        <section id="hero" class="relative min-h-[100svh] w-full bg-paper pt-14 flex flex-col justify-between overflow-hidden border-b border-hairline">
+
+            <!-- Interactive Three.js WebGL Sculpture Canvas -->
+            <div id="hero-canvas-wrapper" data-cursor="DRAG / ROTATE"></div>
+
+            <!-- Subtle Architectural Swiss Grid Hairlines (Background Framing) -->
+            <div class="pointer-events-none absolute inset-0 max-w-[1600px] mx-auto px-4 sm:px-6 md:px-12 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-12 opacity-40">
+                <div class="border-l border-hairline h-full col-span-1 md:col-span-4"></div>
+                <div class="border-l border-hairline h-full col-span-1 md:col-span-4 hidden sm:block"></div>
+                <div class="border-l border-r border-hairline h-full col-span-1 sm:col-span-2 md:col-span-4"></div>
+            </div>
+
+            <!-- Top Hero Telemetry Bar -->
+            <div class="relative z-10 max-w-[1600px] w-full mx-auto px-4 sm:px-6 md:px-12 pt-5 sm:pt-8 md:pt-12 flex flex-wrap justify-between items-start gap-2 sm:gap-4 pointer-events-none">
+                <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.12em] text-muted uppercase">
+                    AUTOMATION &amp; DIGITAL SYSTEMS STUDIO
+                </div>
+                <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.12em] text-muted uppercase text-right">
+                    <span class="hidden md:inline">WORKFLOW // CONNECTED &amp; SYNCHRONISED<br></span>
+                    <span id="telemetry-coords" class="text-ink">FLOW: 0.0° / 0.0°</span>
+                </div>
+            </div>
+
+            <!-- Center-Left Enormous Editorial Display Typography -->
+            <div class="relative z-10 max-w-[1600px] w-full mx-auto px-4 sm:px-6 md:px-12 my-auto py-6 sm:py-8 pointer-events-none">
+                <div class="max-w-5xl">
+                    <h1 class="font-display font-extrabold text-[clamp(2.35rem,9.5vw,7.4rem)] leading-[0.93] sm:leading-[0.91] tracking-[-0.035em] text-ink uppercase select-none">
+                        <span class="line-mask">
+                            <span class="line-reveal" style="transition-delay: 0.08s;">WE MAKE</span>
+                        </span>
+                        <span class="line-mask">
+                            <span class="line-reveal" style="transition-delay: 0.18s;">BUSINESS</span>
+                        </span>
+                        <span class="line-mask">
+                            <span class="line-reveal" style="transition-delay: 0.28s;"><span class="italic font-serif font-normal tracking-[-0.02em] lowercase">flow.</span></span>
+                        </span>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Lower-Left Editorial Block & Magnetic CTA -->
+            <div class="relative z-10 max-w-[1600px] w-full mx-auto px-4 sm:px-6 md:px-12 pb-6 sm:pb-10 md:pb-14">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 items-end pt-5 sm:pt-6 border-t border-hairline/80">
+
+                    <!-- Technical Index & Supporting Copy -->
+                    <div class="md:col-span-6 lg:col-span-5 space-y-2 sm:space-y-3 bg-paper/85 backdrop-blur-md md:bg-transparent md:backdrop-blur-none p-3.5 sm:p-4 md:p-0 border border-hairline/60 md:border-none">
+                        <div class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] tracking-[0.14em] text-muted uppercase">
+                            <span>[00 — OVERVIEW]</span>
+                            <span class="lg:hidden text-[9px] text-ink/70">SWIPE SCULPTURE ↻</span>
+                        </div>
+                        <p class="font-sans text-sm sm:text-base md:text-lg leading-relaxed text-ink/85 font-normal max-w-lg">
+                            We design and build intelligent automation systems that simplify operations, connect workflows and eliminate repetitive work, giving businesses more room to grow.
+                        </p>
+                    </div>
+
+                    <!-- Center Spacer / Interactive Hint -->
+                    <div class="hidden lg:flex lg:col-span-3 justify-center pb-2 pointer-events-none">
+                        <span class="font-mono text-[10px] tracking-[0.16em] text-muted uppercase flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/>
+                                <path d="M12 8v8M8 12h8"/>
+                            </svg>
+                            DATA FLOW: ACTIVE
+                        </span>
+                    </div>
+
+                    <!-- Minimal Magnetic CTA Buttons -->
+                    <div class="md:col-span-6 lg:col-span-4 flex flex-col sm:flex-row md:justify-end items-stretch sm:items-center gap-3">
+                        <a href="#services" id="hero-cta" class="magnetic-btn group border border-ink bg-ink text-paper hover:bg-paper hover:text-ink px-5 sm:px-6 py-4 text-xs font-mono tracking-[0.14em] uppercase" data-cursor="EXPLORE ↗">
+                            <span>EXPLORE WHAT WE BUILD</span>
+                            <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+                        </a>
+                        <a href="#contact" class="magnetic-btn border border-hairline hover:border-ink bg-paper text-ink px-5 py-4 text-xs font-mono tracking-[0.14em] uppercase" data-cursor="TALK">
+                            <span>LET'S TALK</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 3. WHAT WE DO — SERVICES (Sharp Swiss Grid — 6 Core Capabilities)     -->
+        <!-- ===================================================================== -->
+        <section id="services" class="relative bg-paper text-ink py-16 sm:py-24 md:py-36 border-b border-hairline">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-12">
+
+                <!-- Section Editorial Header -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 pb-10 sm:pb-16 md:pb-24 border-b border-hairline reveal-up">
+                    <div class="lg:col-span-3">
+                        <span class="font-mono text-xs tracking-[0.14em] text-muted uppercase block">
+                            [01 — WHAT WE DO]
+                        </span>
+                        <span class="font-mono text-[11px] text-muted/70 mt-1 block">
+                            PROCESS // AUTOMATED
+                        </span>
+                    </div>
+                    <div class="lg:col-span-9 flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.04] uppercase max-w-3xl">
+                            LESS REPETITION. MORE POSSIBILITY.
+                        </h2>
+                        <p class="font-sans text-sm text-muted max-w-sm leading-relaxed">
+                            Every business has processes that consume time and attention. We turn those repetitive processes into connected, intelligent systems that work more efficiently.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3-Column Hairline Swiss Grid (6 Services: 1 col phone, 2 col tablet, 3 col PC) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-l border-r border-b border-hairline">
+
+                    <!-- SERVICE 01: WORKFLOW AUTOMATION -->
+                    <article class="group relative p-6 sm:p-8 md:p-10 lg:p-11 border-b md:border-r border-hairline flex flex-col justify-between min-h-[360px] sm:min-h-[420px] transition-colors duration-500 hover:bg-[#EFEFEB] reveal-up" data-cursor="01 // WORKFLOW">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 font-mono text-xs tracking-[0.12em] text-muted mb-7 sm:mb-9">
+                                <span>01 / 06</span>
+                                <span class="px-2 py-0.5 border border-hairline text-[10px] text-ink bg-paper">PROCESS: AUTOMATED</span>
+                            </div>
+
+                            <!-- Interactive Micro-Diagram: Automated Sequence Pipeline -->
+                            <div class="w-full h-24 sm:h-28 mb-7 sm:mb-9 border border-hairline bg-paper p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden">
+                                <svg class="w-full h-14" viewBox="0 0 280 56" fill="none">
+                                    <line x1="24" y1="28" x2="88" y2="28" stroke="#D4D4CE" stroke-width="1"/>
+                                    <line x1="88" y1="28" x2="152" y2="28" stroke="#D4D4CE" stroke-width="1"/>
+                                    <line x1="152" y1="28" x2="216" y2="28" stroke="#D4D4CE" stroke-width="1"/>
+                                    <line x1="216" y1="28" x2="256" y2="28" stroke="#D4D4CE" stroke-width="1"/>
+
+                                    <path d="M24 28 L88 28 L152 28 L216 28 L256 28" stroke="#0D0D0F" stroke-width="1.4" class="signal-path"/>
+
+                                    <rect x="18" y="22" width="12" height="12" fill="#0D0D0F"/>
+                                    <circle cx="88" cy="28" r="5" fill="#F7F7F4" stroke="#0D0D0F" stroke-width="1.5"/>
+                                    <circle cx="152" cy="28" r="5" fill="#F7F7F4" stroke="#0D0D0F" stroke-width="1.5"/>
+                                    <rect x="210" y="22" width="12" height="12" fill="#F7F7F4" stroke="#0D0D0F" stroke-width="1.5"/>
+                                    <circle cx="256" cy="28" r="6" fill="#0D0D0F"/>
+                                </svg>
+                                <div class="flex items-center justify-between font-mono text-[8px] text-muted tracking-wider uppercase">
+                                    <span>ENQUIRY</span>
+                                    <span>→</span>
+                                    <span>PROCESSED</span>
+                                    <span>→</span>
+                                    <span>DB UPDATED</span>
+                                    <span>→</span>
+                                    <span>NOTIFIED</span>
+                                </div>
+                            </div>
+
+                            <h3 class="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em] uppercase mb-3 sm:mb-4 group-hover:translate-x-1 transition-transform duration-300">
+                                WORKFLOW AUTOMATION
+                            </h3>
+                            <p class="font-sans text-sm text-muted leading-relaxed">
+                                Automating repetitive business processes, notifications, data entry, and routine tasks so everyday operations run smoothly without manual delays.
+                            </p>
+                        </div>
+
+                        <div class="pt-6 mt-6 border-t border-hairline flex items-center justify-between font-mono text-[11px] tracking-[0.08em] uppercase">
+                            <span class="text-muted">MANUAL INPUT: REDUCED</span>
+                            <span class="text-ink group-hover:translate-x-1 transition-transform">01 ↗</span>
+                        </div>
+                    </article>
+
+                    <!-- SERVICE 02: CUSTOM BUSINESS SYSTEMS -->
+                    <article class="group relative p-6 sm:p-8 md:p-10 lg:p-11 border-b lg:border-r border-hairline flex flex-col justify-between min-h-[360px] sm:min-h-[420px] transition-colors duration-500 hover:bg-[#EFEFEB] reveal-up" style="transition-delay: 0.08s;" data-cursor="02 // SYSTEMS">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 font-mono text-xs tracking-[0.12em] text-muted mb-7 sm:mb-9">
+                                <span>02 / 06</span>
+                                <span class="px-2 py-0.5 border border-hairline text-[10px] text-ink bg-paper">TAILORED ARCHITECTURE</span>
+                            </div>
+
+                            <!-- Interactive Schematic Grid Preview -->
+                            <div id="schematic-grid" class="w-full h-24 sm:h-28 mb-7 sm:mb-9 border border-hairline bg-paper p-2.5 sm:p-3 grid grid-cols-6 grid-rows-3 gap-1 sm:gap-1.5 relative">
+                                <!-- Generated dynamically via JS -->
+                            </div>
+
+                            <h3 class="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em] uppercase mb-3 sm:mb-4 group-hover:translate-x-1 transition-transform duration-300">
+                                CUSTOM BUSINESS SYSTEMS
+                            </h3>
+                            <p class="font-sans text-sm text-muted leading-relaxed">
+                                Building software tailored to the way a business operates—structuring records, internal tools, and operational workflows around your real requirements.
+                            </p>
+                        </div>
+
+                        <div class="pt-6 mt-6 border-t border-hairline flex items-center justify-between font-mono text-[11px] tracking-[0.08em] uppercase">
+                            <span class="text-muted">BUILT TO FIT</span>
+                            <span class="text-ink group-hover:translate-x-1 transition-transform">02 ↗</span>
+                        </div>
+                    </article>
+
+                    <!-- SERVICE 03: DATA MANAGEMENT & REPORTING -->
+                    <article class="group relative p-6 sm:p-8 md:p-10 lg:p-11 border-b md:border-r lg:border-r-0 border-hairline flex flex-col justify-between min-h-[360px] sm:min-h-[420px] transition-colors duration-500 hover:bg-[#EFEFEB] reveal-up" style="transition-delay: 0.16s;" data-cursor="03 // DATA">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 font-mono text-xs tracking-[0.12em] text-muted mb-7 sm:mb-9">
+                                <span>03 / 06</span>
+                                <span class="px-2 py-0.5 border border-hairline text-[10px] text-ink bg-paper">STRUCTURED RECORDS</span>
+                            </div>
+
+                            <!-- Interactive Live Signal Waveform Micro-Component -->
+                            <div class="w-full h-24 sm:h-28 mb-7 sm:mb-9 border border-hairline bg-paper p-3 relative overflow-hidden">
+                                <canvas id="waveform-canvas" class="w-full h-full block"></canvas>
+                                <span class="absolute top-1.5 left-2.5 font-mono text-[9px] text-muted">REPORT GENERATION // ACTIVE</span>
+                            </div>
+
+                            <h3 class="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em] uppercase mb-3 sm:mb-4 group-hover:translate-x-1 transition-transform duration-300">
+                                DATA MANAGEMENT &amp; REPORTING
+                            </h3>
+                            <p class="font-sans text-sm text-muted leading-relaxed">
+                                Organising scattered business information and transforming it into clear, reliable reports and structured records for confident daily decisions.
+                            </p>
+                        </div>
+
+                        <div class="pt-6 mt-6 border-t border-hairline flex items-center justify-between font-mono text-[11px] tracking-[0.08em] uppercase">
+                            <span class="text-muted">INFORMATION: SYNCHRONISED</span>
+                            <span class="text-ink group-hover:translate-x-1 transition-transform">03 ↗</span>
+                        </div>
+                    </article>
+
+                    <!-- SERVICE 04: SYSTEM INTEGRATION -->
+                    <article class="group relative p-6 sm:p-8 md:p-10 lg:p-11 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between min-h-[290px] sm:min-h-[340px] transition-colors duration-500 hover:bg-[#EFEFEB] reveal-up" data-cursor="04 // INTEGRATION">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 font-mono text-xs tracking-[0.12em] text-muted mb-6">
+                                <span>04 / 06</span>
+                                <span class="px-2 py-0.5 border border-hairline text-[10px] text-ink bg-paper">CONNECTED NODES</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em] uppercase mb-3 sm:mb-4 group-hover:translate-x-1 transition-transform duration-300">
+                                SYSTEM INTEGRATION
+                            </h3>
+                            <p class="font-sans text-sm text-muted leading-relaxed">
+                                Connecting different tools, spreadsheets, and platforms so information moves automatically between them without duplicate entry.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-hairline flex items-center justify-between font-mono text-[11px] tracking-[0.08em] uppercase">
+                            <span class="text-muted">WORKFLOW: CONNECTED</span>
+                            <span class="text-ink group-hover:translate-x-1 transition-transform">04 ↗</span>
+                        </div>
+                    </article>
+
+                    <!-- SERVICE 05: AI-POWERED SOLUTIONS -->
+                    <article class="group relative p-6 sm:p-8 md:p-10 lg:p-11 border-b md:border-b-0 md:border-r border-hairline flex flex-col justify-between min-h-[290px] sm:min-h-[340px] transition-colors duration-500 hover:bg-[#EFEFEB] reveal-up" style="transition-delay: 0.08s;" data-cursor="05 // APPLIED AI">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 font-mono text-xs tracking-[0.12em] text-muted mb-6">
+                                <span>05 / 06</span>
+                                <span class="px-2 py-0.5 border border-hairline text-[10px] text-ink bg-paper">PRACTICAL UTILITY</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em] uppercase mb-3 sm:mb-4 group-hover:translate-x-1 transition-transform duration-300">
+                                AI-POWERED SOLUTIONS
+                            </h3>
+                            <p class="font-sans text-sm text-muted leading-relaxed">
+                                Applying AI selectively where it provides a genuine, practical benefit to business operations—such as sorting enquiries, summarising records, or assisting routine communication.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-hairline flex items-center justify-between font-mono text-[11px] tracking-[0.08em] uppercase">
+                            <span class="text-muted">PURPOSE-DRIVEN</span>
+                            <span class="text-ink group-hover:translate-x-1 transition-transform">05 ↗</span>
+                        </div>
+                    </article>
+
+                    <!-- SERVICE 06: CUSTOM DIGITAL SOLUTIONS -->
+                    <article class="group relative p-6 sm:p-8 md:p-10 lg:p-11 flex flex-col justify-between min-h-[290px] sm:min-h-[340px] transition-colors duration-500 hover:bg-[#EFEFEB] reveal-up" style="transition-delay: 0.16s;" data-cursor="06 // DIGITAL">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 font-mono text-xs tracking-[0.12em] text-muted mb-6">
+                                <span>06 / 06</span>
+                                <span class="px-2 py-0.5 border border-hairline text-[10px] text-ink bg-paper">BESPOKE TOOLS</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em] uppercase mb-3 sm:mb-4 group-hover:translate-x-1 transition-transform duration-300">
+                                CUSTOM DIGITAL SOLUTIONS
+                            </h3>
+                            <p class="font-sans text-sm text-muted leading-relaxed">
+                                Developing specialised digital tools, portals, and internal applications designed to solve specific operational bottlenecks unique to your business.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-hairline flex items-center justify-between font-mono text-[11px] tracking-[0.08em] uppercase">
+                            <span class="text-muted">YOUR BUSINESS. BETTER SYSTEMS.</span>
+                            <span class="text-ink group-hover:translate-x-1 transition-transform">06 ↗</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 4. IMMERSIVE OBSIDIAN DARK SECTION — INDUSTRIES & SOLUTION BLUEPRINTS -->
+        <!-- ===================================================================== -->
+        <section id="industries" class="relative bg-obsidian text-paper py-16 sm:py-24 md:py-36 lg:py-40 border-b border-hairline-dark overflow-hidden">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-12">
+
+                <!-- Section Header -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 pb-10 sm:pb-16 border-b border-hairline-dark reveal-up">
+                    <div class="lg:col-span-3">
+                        <span class="font-mono text-xs tracking-[0.14em] text-muted-dark uppercase block">
+                            [02 — INDUSTRIES]
+                        </span>
+                        <span class="font-mono text-[11px] text-emerald-400/90 mt-1 block">
+                            ● SOLUTION ARCHITECTURES
+                        </span>
+                    </div>
+                    <div class="lg:col-span-9 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.04] uppercase">
+                            BUILT AROUND THE WAY YOU WORK.
+                        </h2>
+                        <span class="font-mono text-[11px] sm:text-xs text-muted-dark uppercase">
+                            SELECT SECTOR TO INSPECT WORKFLOW BLUEPRINT
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Split Interactive Sector Index + Live Automated Sequence & Topology Visualizer -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-hairline-dark">
+
+                    <!-- Left: Interactive Index List of 4 Target Sectors -->
+                    <div class="lg:col-span-7 divide-y divide-hairline-dark lg:border-r border-hairline-dark">
+
+                        <!-- SECTOR 01: EDUCATION & COACHING -->
+                        <div class="case-row is-active group py-7 sm:py-9 md:py-10 px-3 sm:px-4 lg:px-0 lg:pr-10 cursor-pointer transition-colors duration-300" data-case="0" data-cursor="INSPECT 01">
+                            <div class="flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs text-muted-dark mb-2.5 sm:mb-3">
+                                <span>SECTOR.01 // INSTITUTES &amp; LEARNING CENTRES</span>
+                                <span class="text-paper/60 group-hover:text-paper transition-colors shrink-0">CUSTOM SYSTEMS</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-3">
+                                <h3 class="font-display font-bold text-xl sm:text-3xl md:text-4xl tracking-[-0.02em] uppercase text-paper/85 group-hover:text-white sm:group-hover:translate-x-2 transition-all duration-300">
+                                    EDUCATION &amp; COACHING
+                                </h3>
+                                <span class="font-mono text-[11px] tracking-[0.08em] text-emerald-400 uppercase">
+                                    RECORDS &amp; FEE FLOWS
+                                </span>
+                            </div>
+                            <p class="font-sans text-sm text-muted-dark mt-3 max-w-2xl leading-relaxed">
+                                Student management systems, test and marks management, structured performance reports, organised student records, fee tracking, and administrative workflow automation.
+                            </p>
+                        </div>
+
+                        <!-- SECTOR 02: RETAIL & SHOPS -->
+                        <div class="case-row group py-7 sm:py-9 md:py-10 px-3 sm:px-4 lg:px-0 lg:pr-10 cursor-pointer transition-colors duration-300" data-case="1" data-cursor="INSPECT 02">
+                            <div class="flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs text-muted-dark mb-2.5 sm:mb-3">
+                                <span>SECTOR.02 // STORES &amp; MERCHANTS</span>
+                                <span class="text-paper/60 group-hover:text-paper transition-colors shrink-0">CUSTOM SYSTEMS</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-3">
+                                <h3 class="font-display font-bold text-xl sm:text-3xl md:text-4xl tracking-[-0.02em] uppercase text-paper/85 group-hover:text-white sm:group-hover:translate-x-2 transition-all duration-300">
+                                    RETAIL &amp; SHOPS
+                                </h3>
+                                <span class="font-mono text-[11px] tracking-[0.08em] text-emerald-400 uppercase">
+                                    STOCK &amp; SALES SYNC
+                                </span>
+                            </div>
+                            <p class="font-sans text-sm text-muted-dark mt-3 max-w-2xl leading-relaxed">
+                                Inventory management, sales tracking, customer records, order management, clear business reports, and routine operational automation.
+                            </p>
+                        </div>
+
+                        <!-- SECTOR 03: RESTAURANTS & CAFES -->
+                        <div class="case-row group py-7 sm:py-9 md:py-10 px-3 sm:px-4 lg:px-0 lg:pr-10 cursor-pointer transition-colors duration-300" data-case="2" data-cursor="INSPECT 03">
+                            <div class="flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs text-muted-dark mb-2.5 sm:mb-3">
+                                <span>SECTOR.03 // HOSPITALITY &amp; DINING</span>
+                                <span class="text-paper/60 group-hover:text-paper transition-colors shrink-0">CUSTOM SYSTEMS</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-3">
+                                <h3 class="font-display font-bold text-xl sm:text-3xl md:text-4xl tracking-[-0.02em] uppercase text-paper/85 group-hover:text-white sm:group-hover:translate-x-2 transition-all duration-300">
+                                    RESTAURANTS &amp; CAFES
+                                </h3>
+                                <span class="font-mono text-[11px] tracking-[0.08em] text-emerald-400 uppercase">
+                                    ORDERS &amp; RESERVATIONS
+                                </span>
+                            </div>
+                            <p class="font-sans text-sm text-muted-dark mt-3 max-w-2xl leading-relaxed">
+                                Order management workflows, customer communication, reservation management, daily sales reporting, and routine operational task automation.
+                            </p>
+                        </div>
+
+                        <!-- SECTOR 04: OTHER BUSINESSES -->
+                        <div class="case-row group py-7 sm:py-9 md:py-10 px-3 sm:px-4 lg:px-0 lg:pr-10 cursor-pointer transition-colors duration-300" data-case="3" data-cursor="INSPECT 04">
+                            <div class="flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs text-muted-dark mb-2.5 sm:mb-3">
+                                <span>SECTOR.04 // GROWING OPERATIONS</span>
+                                <span class="text-paper/60 group-hover:text-paper transition-colors shrink-0">CUSTOM SYSTEMS</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-3">
+                                <h3 class="font-display font-bold text-xl sm:text-3xl md:text-4xl tracking-[-0.02em] uppercase text-paper/85 group-hover:text-white sm:group-hover:translate-x-2 transition-all duration-300">
+                                    OTHER BUSINESSES
+                                </h3>
+                                <span class="font-mono text-[11px] tracking-[0.08em] text-emerald-400 uppercase">
+                                    TAILORED WORKFLOWS
+                                </span>
+                            </div>
+                            <p class="font-sans text-sm text-muted-dark mt-3 max-w-2xl leading-relaxed">
+                                Custom workflows, structured data management, automated notifications, operational dashboards, software integrations, and specialised business systems.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Live Generative Canvas Visualizer & Workflow Sequence Blueprint -->
+                    <div class="lg:col-span-5 p-5 sm:p-8 md:p-10 flex flex-col justify-between bg-[#0E0E10] border-t lg:border-t-0 border-hairline-dark">
+                        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] text-muted-dark pb-4 border-b border-hairline-dark">
+                            <span id="viz-title">CONCEPT // EDUCATION &amp; COACHING</span>
+                            <span id="viz-status" class="text-paper">WORKFLOW: CONNECTED</span>
+                        </div>
+
+                        <!-- Interactive Generative Canvas -->
+                        <div class="relative my-5 sm:my-6 aspect-square max-h-[250px] sm:max-h-[300px] w-full mx-auto border border-hairline-dark bg-obsidian overflow-hidden">
+                            <canvas id="case-visualizer" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-2.5 left-3 font-mono text-[9px] sm:text-[10px] text-muted-dark">
+                                SYSTEM CONCEPT // TOUCH OR MOVE TO INSPECT
+                            </div>
+                        </div>
+
+                        <!-- Live Automated Workflow Sequence Indicator -->
+                        <div class="p-3.5 sm:p-4 border border-hairline-dark bg-obsidian mb-4 font-mono text-[10px] sm:text-[11px]">
+                            <div class="flex items-center justify-between text-muted-dark mb-2.5">
+                                <span>AUTOMATED FLOW SEQUENCE</span>
+                                <span class="text-emerald-400">● ACTIVE</span>
+                            </div>
+                            <div id="sequence-steps" class="space-y-1.5 text-paper/90">
+                                <div class="flex items-center justify-between"><span>01. ENQUIRY RECEIVED</span><span class="text-muted-dark">↓</span></div>
+                                <div class="flex items-center justify-between"><span>02. INFORMATION PROCESSED</span><span class="text-muted-dark">↓</span></div>
+                                <div class="flex items-center justify-between"><span>03. DATABASE UPDATED</span><span class="text-muted-dark">↓</span></div>
+                                <div class="flex items-center justify-between"><span>04. NOTIFICATION SENT</span><span class="text-muted-dark">↓</span></div>
+                                <div class="flex items-center justify-between text-emerald-400"><span>05. REPORT GENERATED</span><span>✓</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic System Status Annotations -->
+                        <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-4 border-t border-hairline-dark font-mono">
+                            <div>
+                                <span class="text-[9px] sm:text-[10px] text-muted-dark block">RECORDS</span>
+                                <span id="metric-1" class="text-xs sm:text-sm text-paper font-medium mt-1 block">ORGANISED</span>
+                            </div>
+                            <div>
+                                <span class="text-[9px] sm:text-[10px] text-muted-dark block">PROCESS</span>
+                                <span id="metric-2" class="text-xs sm:text-sm text-emerald-400 font-medium mt-1 block">AUTOMATED</span>
+                            </div>
+                            <div>
+                                <span class="text-[9px] sm:text-[10px] text-muted-dark block truncate">MANUAL INPUT</span>
+                                <span id="metric-3" class="text-xs sm:text-sm text-paper font-medium mt-1 block">REDUCED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 5. HOW WE WORK, OUR APPROACH & FOUNDERS                               -->
+        <!-- ===================================================================== -->
+        <section id="process" class="relative bg-paper text-ink pt-16 sm:pt-24 md:pt-36">
+
+            <!-- Kinetic Tagline Ticker -->
+            <div class="border-t border-b border-hairline py-4 sm:py-5 overflow-hidden bg-[#F1F1ED] select-none">
+                <div class="animate-marquee flex items-center gap-8 sm:gap-12 font-display font-bold text-base sm:text-xl md:text-2xl tracking-[0.06em] uppercase text-ink">
+                    <span>LESS MANUAL WORK. MORE MOMENTUM.</span>
+                    <span class="font-mono text-muted text-xs sm:text-sm">✦</span>
+                    <span>TURNING COMPLEXITY INTO CLARITY.</span>
+                    <span class="font-mono text-muted text-xs sm:text-sm">✦</span>
+                    <span>TECHNOLOGY THAT WORKS BEHIND YOUR BUSINESS.</span>
+                    <span class="font-mono text-muted text-xs sm:text-sm">✦</span>
+                    <span>SIMPLIFY OPERATIONS. UNLOCK POTENTIAL.</span>
+                    <span class="font-mono text-muted text-xs sm:text-sm">✦</span>
+                    <!-- Duplicated for seamless loop -->
+                    <span>LESS MANUAL WORK. MORE MOMENTUM.</span>
+                    <span class="font-mono text-muted text-xs sm:text-sm">✦</span>
+                    <span>TURNING COMPLEXITY INTO CLARITY.</span>
+                    <span class="font-mono text-muted text-xs sm:text-sm">✦</span>
+                    <span>TECHNOLOGY THAT WORKS BEHIND YOUR BUSINESS.</span>
+                    <span class="font-mono text-muted text-xs sm:text-sm">✦</span>
+                    <span>SIMPLIFY OPERATIONS. UNLOCK POTENTIAL.</span>
+                    <span class="font-mono text-muted text-xs sm:text-sm">✦</span>
+                </div>
+            </div>
+
+            <!-- HOW WE WORK: 4-Stage Process -->
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-12 pt-16 sm:pt-24 md:pt-32">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 pb-10 sm:pb-16 border-b border-hairline reveal-up">
+                    <div class="lg:col-span-3">
+                        <span class="font-mono text-xs tracking-[0.14em] text-muted uppercase block">
+                            [03 — HOW WE WORK]
+                        </span>
+                        <span class="font-mono text-[11px] text-muted/70 mt-1 block">
+                            FOUR-STAGE EXECUTION
+                        </span>
+                    </div>
+                    <div class="lg:col-span-9">
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.04] uppercase">
+                            FROM COMPLEXITY TO CLARITY.
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- 4-Column Hairline Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-l border-r border-b border-hairline reveal-up">
+                    <div class="p-6 sm:p-8 border-b sm:border-r border-hairline lg:border-b-0 flex flex-col justify-between min-h-[210px] sm:min-h-[220px] hover:bg-[#EFEFEB] transition-colors">
+                        <span class="font-mono text-xs tracking-[0.14em] text-muted">01 — DISCOVER</span>
+                        <div class="mt-6">
+                            <h3 class="font-display font-bold text-lg sm:text-xl uppercase mb-2">DISCOVER</h3>
+                            <p class="font-sans text-sm text-muted leading-relaxed">
+                                We understand the business, its challenges, and the processes that need improvement.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 border-b lg:border-r border-hairline lg:border-b-0 flex flex-col justify-between min-h-[210px] sm:min-h-[220px] hover:bg-[#EFEFEB] transition-colors">
+                        <span class="font-mono text-xs tracking-[0.14em] text-muted">02 — DESIGN</span>
+                        <div class="mt-6">
+                            <h3 class="font-display font-bold text-lg sm:text-xl uppercase mb-2">DESIGN</h3>
+                            <p class="font-sans text-sm text-muted leading-relaxed">
+                                We plan a practical solution around the business's actual requirements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 border-b sm:border-b-0 sm:border-r border-hairline flex flex-col justify-between min-h-[210px] sm:min-h-[220px] hover:bg-[#EFEFEB] transition-colors">
+                        <span class="font-mono text-xs tracking-[0.14em] text-muted">03 — BUILD</span>
+                        <div class="mt-6">
+                            <h3 class="font-display font-bold text-lg sm:text-xl uppercase mb-2">BUILD</h3>
+                            <p class="font-sans text-sm text-muted leading-relaxed">
+                                We develop, integrate, and test the required systems.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex flex-col justify-between min-h-[210px] sm:min-h-[220px] hover:bg-[#EFEFEB] transition-colors">
+                        <span class="font-mono text-xs tracking-[0.14em] text-muted">04 — DELIVER</span>
+                        <div class="mt-6">
+                            <h3 class="font-display font-bold text-lg sm:text-xl uppercase mb-2">DELIVER</h3>
+                            <p class="font-sans text-sm text-muted leading-relaxed">
+                                We implement the solution and help make the workflow easier to manage.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OUR APPROACH & FOUNDERS -->
+            <div id="about" class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-12 py-16 sm:py-24 md:py-32">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-start">
+
+                    <!-- Left: Our Approach -->
+                    <div class="lg:col-span-6 space-y-5 sm:space-y-6 reveal-up">
+                        <span class="font-mono text-xs tracking-[0.14em] text-muted uppercase block">
+                            [04 — OUR APPROACH]
+                        </span>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl md:text-5xl tracking-[-0.03em] leading-[1.06] uppercase">
+                            TECHNOLOGY SHOULD MAKE WORK EASIER.
+                        </h2>
+                        <p class="font-sans text-sm sm:text-base text-muted leading-relaxed max-w-xl">
+                            We believe good automation is not about adding unnecessary technology. It is about removing friction, simplifying everyday work, and building systems that genuinely serve the people using them.
+                        </p>
+
+                        <!-- Founders Block -->
+                        <div class="pt-6 sm:pt-8 border-t border-hairline">
+                            <span class="font-mono text-[11px] tracking-[0.14em] text-muted uppercase block mb-4">
+                                [STUDIO LEADERSHIP]
+                            </span>
+                            <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                                <div class="border border-hairline p-4 sm:p-5 bg-paper">
+                                    <span class="font-display font-bold text-lg sm:text-xl uppercase text-ink block">BHUVI KUMAR</span>
+                                    <span class="font-mono text-[11px] text-muted uppercase mt-1 block">Co-Founder</span>
+                                </div>
+                                <div class="border border-hairline p-4 sm:p-5 bg-paper">
+                                    <span class="font-display font-bold text-lg sm:text-xl uppercase text-ink block">PRINCE PADHAN</span>
+                                    <span class="font-mono text-[11px] text-muted uppercase mt-1 block">Co-Founder</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Core Principles Table -->
+                    <div class="lg:col-span-6 border-t border-hairline reveal-up" style="transition-delay: 0.12s;">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-0 py-4 sm:py-5 border-b border-hairline items-baseline">
+                            <span class="sm:col-span-4 font-mono text-[11px] sm:text-xs text-muted uppercase">01 // PRACTICALITY</span>
+                            <span class="sm:col-span-8 font-sans text-sm md:text-base font-medium text-ink">Practical solutions over unnecessary complexity</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-0 py-4 sm:py-5 border-b border-hairline items-baseline">
+                            <span class="sm:col-span-4 font-mono text-[11px] sm:text-xs text-muted uppercase">02 // ALIGNMENT</span>
+                            <span class="sm:col-span-8 font-sans text-sm md:text-base font-medium text-ink">Systems designed around actual business needs</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-0 py-4 sm:py-5 border-b border-hairline items-baseline">
+                            <span class="sm:col-span-4 font-mono text-[11px] sm:text-xs text-muted uppercase">03 // CLARITY</span>
+                            <span class="sm:col-span-8 font-sans text-sm md:text-base font-medium text-ink">Clear and organised workflows across daily operations</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-0 py-4 sm:py-5 border-b border-hairline items-baseline">
+                            <span class="sm:col-span-4 font-mono text-[11px] sm:text-xs text-muted uppercase">04 // PURPOSE</span>
+                            <span class="sm:col-span-8 font-sans text-sm md:text-base font-medium text-ink">Useful technology with a clear operational purpose</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-0 py-4 sm:py-5 border-b border-hairline items-baseline">
+                            <span class="sm:col-span-4 font-mono text-[11px] sm:text-xs text-muted uppercase">05 // SCALABILITY</span>
+                            <span class="sm:col-span-8 font-sans text-sm md:text-base font-medium text-ink">Solutions built to grow alongside your business</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 6. FINAL CTA & DISCREET STUDIO FOOTER                                 -->
+    <!-- ===================================================================== -->
+    <footer id="contact" class="bg-paper text-ink border-t border-hairline safe-bottom">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-12 pt-14 sm:pt-20 pb-10 sm:pb-12">
+
+            <!-- Monumental Footer CTA -->
+            <div class="pb-12 sm:pb-20 border-b border-hairline flex flex-col justify-between gap-6 sm:gap-8 reveal-up">
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] text-muted uppercase">
+                    <span>[05 — LET'S TALK]</span>
+                    <span>WORK SMARTER. OPERATE BETTER.</span>
+                </div>
+
+                <div>
+                    <h2 class="font-display font-extrabold text-[clamp(2rem,7.2vw,6rem)] leading-[0.96] tracking-[-0.035em] uppercase text-ink max-w-4xl">
+                        READY TO MAKE WORK FLOW?
+                    </h2>
+                    <p class="font-sans text-sm sm:text-base md:text-lg text-muted mt-4 sm:mt-6 max-w-xl leading-relaxed">
+                        Let's find the repetitive processes slowing your business down and turn them into something simpler.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button id="open-protocol-modal" class="magnetic-btn w-full sm:w-auto group border border-ink bg-ink text-paper hover:bg-paper hover:text-ink px-6 sm:px-8 py-4 text-xs font-mono tracking-[0.14em] uppercase cursor-pointer" data-cursor="START ↗">
+                        <span>START A CONVERSATION</span>
+                        <span class="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Discreet Studio Identity, Navigation & Contact Placeholder -->
+            <div class="pt-8 sm:pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 font-mono text-xs">
+                <div>
+                    <span class="text-ink font-medium block mb-1 tracking-[0.12em]">YUKTI</span>
+                    <span class="text-muted block">Automation &amp; Digital Systems</span>
+                    <span class="text-muted block mt-1">Founded by Bhuvi &amp; Prince.</span>
+                </div>
+                <div>
+                    <span class="text-muted block mb-1">DIRECT CONTACT</span>
+                    <span class="text-ink font-medium block">teamyukti10@gmail.com</span>
+                    <span class="text-muted text-[11px] block mt-1">Use the conversation card above to connect.</span>
+                </div>
+                <div>
+                    <span class="text-muted block mb-1">SYSTEM STATUS</span>
+                    <span class="text-ink font-medium flex items-center gap-2">
+                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                        OPERATIONAL
+                    </span>
+                </div>
+                <div class="sm:text-right flex flex-col sm:items-end justify-between">
+                    <div class="flex flex-wrap gap-5 uppercase text-ink">
+                        <a href="#services" class="swiss-link py-1">Services</a>
+                        <a href="#industries" class="swiss-link py-1">Industries</a>
+                        <a href="#process" class="swiss-link py-1">Process</a>
+                        <a href="#hero" class="swiss-link py-1">Top ↑</a>
+                    </div>
+                    <span class="text-[10px] sm:text-[11px] text-muted mt-3">© 2026 YUKTI. ALL RIGHTS RESERVED.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- DIRECT CONTACT CARD POPUP MODAL (INSTA ID, EMAIL ID & PHONE NUMBER)   -->
+    <!-- ===================================================================== -->
+    <div id="protocol-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-obsidian/75 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="contact-card-heading">
+        <div class="bg-paper border border-ink w-full max-w-lg p-6 sm:p-8 md:p-10 relative shadow-2xl my-auto">
+            <div class="flex items-center justify-between gap-2 pb-4 sm:pb-5 border-b border-hairline font-mono text-[11px] sm:text-xs">
+                <span id="contact-card-heading">[START A CONVERSATION]</span>
+                <button id="close-protocol-modal" type="button" class="text-ink hover:opacity-60 uppercase tracking-widest cursor-pointer py-1.5 px-2.5 -mr-2.5">CLOSE [ESC]</button>
+            </div>
+
+            <div class="mt-5 sm:mt-6 space-y-3 sm:space-y-4">
+                <p class="font-sans text-xs sm:text-sm text-muted leading-relaxed">
+                    Reach out directly through any channel below to start a conversation.
+                </p>
+
+                <!-- 01 // INSTAGRAM ID -->
+                <div class="border border-hairline hover:border-ink transition-colors p-4 sm:p-5 bg-paper flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="block font-mono text-[10px] uppercase tracking-[0.12em] text-muted mb-1">01 // INSTAGRAM ID</span>
+                        <a href="https://www.instagram.com/teamyukti10/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" class="font-mono text-sm sm:text-base font-medium text-ink hover:underline break-all block">
+                            @yukti10
+                        </a>
+                    </div>
+                    <button type="button" data-copy="@yukti.systems" class="copy-btn shrink-0 border border-hairline hover:border-ink bg-paper px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink cursor-pointer transition-colors">
+                        COPY
+                    </button>
+                </div>
+
+                <!-- 02 // EMAIL ID -->
+                <div class="border border-hairline hover:border-ink transition-colors p-4 sm:p-5 bg-paper flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="block font-mono text-[10px] uppercase tracking-[0.12em] text-muted mb-1">02 // EMAIL ID</span>
+                        <a 
+    href="https://mail.google.com/mail/?view=cm&fs=1&to=teamyukti10@gmail.com"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="font-mono text-sm sm:text-base font-medium text-ink hover:underline break-all block"
+>
+    teamyukti10@gmail.com
+</a>
+                    </div>
+                    <button type="button" data-copy="hello@yukti.systems" class="copy-btn shrink-0 border border-hairline hover:border-ink bg-paper px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink cursor-pointer transition-colors">
+                        COPY
+                    </button>
+                </div>
+
+               
+
+                <div class="pt-2 flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-muted">
+                    <span>YUKTI — BHUVI &amp; PRINCE</span>
+                    <span class="text-emerald-700 flex items-center gap-1.5">
+                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                        AVAILABLE
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F7F7F4',
+                        ink: '#0D0D0F',
+                        obsidian: '#0B0B0C',
+                        hairline: '#E2E2DE',
+                        'hairline-dark': '#222225',
+                        muted: '#6E6E73',
+                        'muted-dark': '#8E8E93',
+                    },
+                    fontFamily: {
+                        display: ['"Syne"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                }
+            }
+        };
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
